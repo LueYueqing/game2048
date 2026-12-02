@@ -1,16 +1,39 @@
 /**
- * Force www → apex on every path (Vercel Edge Middleware).
- * vercel.json host redirects miss some directory index routes.
+ * Host-level canonical redirects (Vercel Edge Middleware).
+ * vercel.json redirects miss directory index routes such as /learn,
+ * and a permanent vercel.json redirect is 308, not 301.
+ *
+ * - www → https://game2048.vip (308), keeping the path
+ * - /learn /help /about /privacy /terms /contact → the same path with a trailing slash (301)
+ *   www plus a slash-less directory collapses into one hop to the slashed apex URL.
  */
+const TRAILING_SLASH_PATHS = new Set([
+  '/learn',
+  '/help',
+  '/about',
+  '/privacy',
+  '/terms',
+  '/contact',
+]);
+
 export default function middleware(request) {
+  const url = new URL(request.url);
   const host = (request.headers.get('host') || '').toLowerCase();
-  if (host === 'www.game2048.vip' || host.startsWith('www.game2048.vip:')) {
-    const url = new URL(request.url);
-    url.protocol = 'https:';
-    url.hostname = 'game2048.vip';
-    url.port = '';
-    return Response.redirect(url.toString(), 308);
+  const isWww = host === 'www.game2048.vip' || host.startsWith('www.game2048.vip:');
+  const needsSlash = TRAILING_SLASH_PATHS.has(url.pathname);
+
+  if (!isWww && !needsSlash) {
+    return;
   }
+
+  url.protocol = 'https:';
+  url.hostname = 'game2048.vip';
+  url.port = '';
+  if (needsSlash) {
+    url.pathname += '/';
+  }
+
+  return Response.redirect(url.toString(), needsSlash ? 301 : 308);
 }
 
 export const config = {
