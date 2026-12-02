@@ -32,6 +32,36 @@
   ],
   "redirects": [
     {
+      "source": "/learn",
+      "destination": "https://game2048.vip/learn/",
+      "statusCode": 301
+    },
+    {
+      "source": "/help",
+      "destination": "https://game2048.vip/help/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about",
+      "destination": "https://game2048.vip/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy",
+      "destination": "https://game2048.vip/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms",
+      "destination": "https://game2048.vip/terms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact",
+      "destination": "https://game2048.vip/contact/",
+      "statusCode": 301
+    },
+    {
       "source": "/",
       "has": [
         {
