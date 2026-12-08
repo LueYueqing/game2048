@@ -6,6 +6,9 @@
  * - www → https://game2048.vip (308), keeping the path
  * - /learn /help /about /privacy /terms /contact → the same path with a trailing slash (301)
  *   www plus a slash-less directory collapses into one hop to the slashed apex URL.
+ * Vercel upgrades HTTP to HTTPS on the same host before middleware runs, so
+ * http://www.game2048.vip/ stays two hops (https://www, then this apex redirect).
+ * http://game2048.vip/ and https://www.game2048.vip/ are each one hop.
  */
 const TRAILING_SLASH_PATHS = new Set([
   '/learn',

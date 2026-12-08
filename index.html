@@ -77,9 +77,27 @@
     {
         "@context": "https://schema.org",
         "@type": "Organization",
+        "@id": "https://game2048.vip/#organization",
         "name": "Game2048.vip",
-        "url": "https://game2048.vip",
-        "logo": "https://game2048.vip/logo.png"
+        "alternateName": "2048 VIP",
+        "url": "https://game2048.vip/",
+        "description": "Free online 2048 puzzle. Merge tiles to reach 2048 on phone or desktop, with guides for how to play and win.",
+        "logo": {
+            "@type": "ImageObject",
+            "@id": "https://game2048.vip/#logo",
+            "url": "https://game2048.vip/logo.png",
+            "contentUrl": "https://game2048.vip/logo.png",
+            "width": 858,
+            "height": 858
+        },
+        "email": "support@game2048.vip",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "support@game2048.vip",
+            "url": "https://game2048.vip/contact/",
+            "availableLanguage": "English"
+        }
     }
     </script>
     <script type="application/ld+json">
@@ -99,6 +117,9 @@
             "@type": "Offer",
             "price": "0",
             "priceCurrency": "USD"
+        },
+        "publisher": {
+            "@id": "https://game2048.vip/#organization"
         }
     }
     </script>
