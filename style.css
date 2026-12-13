@@ -420,7 +420,39 @@ body {
 .primary-controls {
     display: flex;
     justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
     margin: 20px 0;
+}
+
+.secondary-entries {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.strategy-guide-btn {
+    text-decoration: none;
+    color: #f9f6f2;
+    padding: 12px 24px;
+    background: #8f7a66;
+    border-radius: 8px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.strategy-guide-btn:hover {
+    background: #9f8a76;
+}
+
+.strategy-guide-btn-alt {
+    background: #bbada0;
+}
+
+.strategy-guide-btn-alt:hover {
+    background: #c9b8ab;
 }
 
 /* 游戏控制区域 */
@@ -516,10 +548,12 @@ body {
     
     .game-board {
         width: 100%;
-        max-width: 500px;
-        height: 500px;
-        max-height: 80vw;
+        max-width: 100%;
+        height: auto;
+        max-height: none;
         aspect-ratio: 1;
+        gap: 10px;
+        padding: 10px;
         touch-action: none; /* 禁用默认触摸行为 */
         -webkit-touch-callout: none; /* 禁用长按菜单 */
         -webkit-user-select: none; /* 禁用文本选择 */
@@ -539,21 +573,30 @@ body {
     }
     
     h1 {
-        font-size: 2.5em;
+        font-size: 1.15rem;
+        line-height: 1.2;
+        margin: 0;
+        text-align: left;
     }
     
     .header {
-        flex-direction: column;
-        gap: 15px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "title title"
+            "scores settings";
+        align-items: center;
+        gap: 6px 8px;
+        margin-bottom: 8px;
     }
 }
 
 @media (max-width: 400px) {
     .game-board {
         width: 100%;
-        max-width: 350px;
-        height: 350px;
-        max-height: 80vw;
+        max-width: 100%;
+        height: auto;
+        max-height: none;
         aspect-ratio: 1;
         touch-action: none; /* 禁用默认触摸行为 */
         -webkit-touch-callout: none; /* 禁用长按菜单 */
@@ -870,29 +913,102 @@ body {
         margin-bottom: 1.5rem;
     }
     
-    /* 移动端按钮布局 */
-    .header {
+    /* 窄屏先放下完整棋盘和得分，说明与次要入口移到棋盘下方 */
+    body {
+        padding: 8px;
+    }
+
+    .container {
+        display: flex;
         flex-direction: column;
+        margin: 0;
+        padding: 8px 10px 12px;
+    }
+
+    .header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "title title"
+            "scores settings";
         align-items: center;
+        gap: 6px 8px;
+        margin-bottom: 8px;
     }
-    
+
+    h1 {
+        grid-area: title;
+    }
+
     .header-controls {
+        grid-area: settings;
         position: static;
-        margin-bottom: 15px;
-        order: -1; /* 将设置按钮放在最上面 */
+        margin: 0;
     }
-    
+
     .settings-controls {
-        justify-content: center;
+        justify-content: flex-end;
+        margin-bottom: 0;
     }
-    
+
     .score-container {
-        margin-top: 0; /* 移动端不需要额外间距 */
+        grid-area: scores;
+        margin: 0;
+        justify-content: flex-start;
     }
-    
+
+    .score-box {
+        padding: 6px 10px;
+        min-width: 68px;
+    }
+
+    .score-value {
+        font-size: 1.2em;
+    }
+
+    .above-game,
+    .primary-controls {
+        display: contents;
+    }
+
+    .game-intro {
+        order: 5;
+        margin: 10px 0 0;
+        font-size: 0.95em;
+        line-height: 1.35;
+    }
+
+    #new-game-btn {
+        order: 2;
+        align-self: center;
+        padding: 8px 18px;
+        font-size: 1em;
+        margin-bottom: 8px;
+    }
+
+    .game-container {
+        order: 3;
+        margin-bottom: 8px;
+    }
+
+    .game-controls {
+        order: 4;
+        margin: 0;
+    }
+
+    .secondary-entries {
+        order: 6;
+        margin-top: 8px;
+    }
+
+    .strategy-guide-btn {
+        padding: 8px 12px;
+        font-size: 0.9em;
+    }
+
     .primary-btn {
-        padding: 14px 28px;
-        font-size: 1.1em;
+        padding: 8px 18px;
+        font-size: 1em;
     }
     
     .secondary-btn {
@@ -908,7 +1024,7 @@ body {
     
     .game-controls {
         gap: 8px;
-        margin: 12px 0;
+        margin: 8px 0 0;
     }
     
     .game-action-btn {
