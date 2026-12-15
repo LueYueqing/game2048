@@ -614,7 +614,7 @@ class Game2048 {
     updateSwapButton() {
         const swapBtn = document.getElementById('swap-btn');
         if (swapBtn) {
-            swapBtn.textContent = this.swapMode ? 'Cancel Swap' : `Swap Tiles (${this.swapUses} uses)`;
+            swapBtn.textContent = this.swapMode ? 'Cancel Swap' : `Swap Tiles · ${this.swapUses} left`;
             swapBtn.disabled = this.swapUses <= 0;
         }
     }
