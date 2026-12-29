@@ -4,6 +4,11 @@
 
 Play in the browser (keyboard arrows/WASD or swipe on mobile). Progress and best score save in local storage. Preferred host is the apex domain `https://game2048.vip` (not www).
 
+## More games
+
+- [2048 Blobs](https://game2048.vip/2048-blobs.html): Drop-and-merge physics version with numbered blobs
+- [Cookie 2048](https://game2048.vip/cookie-2048.html): Classic 4x4 rules with cookie tiles
+
 ## Learn
 
 - [Learning Center](https://game2048.vip/learn/): Guides from beginner to advanced
