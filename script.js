@@ -81,6 +81,7 @@ class Game2048 {
         this.history = []; // 存储游戏历史状态
         this.historyIndex = -1; // 当前历史索引
         this.swapUses = 1; // 交换次数
+        this.swapBonusGiven = false; // 256 奖励每局只发一次
         this.swapMode = false; // 是否处于交换模式
         this.selectedTile = null; // 选中的方块
         this.soundManager = new SoundManager(); // 音效管理器
@@ -303,6 +304,11 @@ class Game2048 {
         const cell = document.getElementById(`cell-${row}-${col}`);
         const tile = document.createElement('div');
         tile.className = `tile tile-${value}`;
+        if (value > 2048) {
+            tile.style.background = '#3c3a32';
+            tile.style.color = '#f9f6f2';
+            tile.style.fontSize = value > 9999 ? '0.8em' : '1em';
+        }
         tile.textContent = value;
         
         // 添加点击事件用于交换模式
@@ -394,8 +400,9 @@ class Game2048 {
     moveRight() {
         let moved = false;
         for (let i = 0; i < 4; i++) {
-            const row = this.board[i].filter(val => val !== 0);
-            const merged = this.mergeRow(row);
+            // 从目标边开始合并，与原版规则一致
+            const row = this.board[i].filter(val => val !== 0).reverse();
+            const merged = this.mergeRow(row).reverse();
             const newRow = [...Array(4 - merged.length).fill(0), ...merged];
             
             if (JSON.stringify(this.board[i]) !== JSON.stringify(newRow)) {
@@ -437,7 +444,7 @@ class Game2048 {
                     column.push(this.board[i][j]);
                 }
             }
-            const merged = this.mergeRow(column);
+            const merged = this.mergeRow(column.reverse()).reverse();
             const newColumn = [...Array(4 - merged.length).fill(0), ...merged];
             
             for (let i = 0; i < 4; i++) {
@@ -530,7 +537,9 @@ class Game2048 {
             board: this.board.map(row => [...row]),
             score: this.score,
             gameOver: this.gameOver,
-            won: this.won
+            won: this.won,
+            swapUses: this.swapUses,
+            swapBonusGiven: this.swapBonusGiven
         };
         
         // 删除当前位置之后的所有历史记录
@@ -556,6 +565,10 @@ class Game2048 {
             this.score = state.score;
             this.gameOver = state.gameOver;
             this.won = state.won;
+            this.swapUses = state.swapUses;
+            this.swapBonusGiven = state.swapBonusGiven;
+            this.swapMode = false;
+            this.selectedTile = null;
             
             this.updateDisplay();
             this.updateBestScore();
@@ -593,6 +606,7 @@ class Game2048 {
             if (this.selectedTile.row === row && this.selectedTile.col === col) {
                 // 取消选择
                 this.selectedTile = null;
+                this.updateTiles();
             } else {
                 // 执行交换
                 this.swapTiles(this.selectedTile.row, this.selectedTile.col, row, col);
@@ -601,6 +615,7 @@ class Game2048 {
                 this.selectedTile = null;
                 this.saveState();
                 this.updateDisplay();
+                this.checkGameOver();
             }
         }
     }
@@ -621,10 +636,12 @@ class Game2048 {
     
     checkForSwapUses() {
         // 检查是否达到了256方块，给予更多交换次数
+        if (this.swapBonusGiven) return;
         for (let i = 0; i < 4; i++) {
             for (let j = 0; j < 4; j++) {
                 if (this.board[i][j] === 256) {
                     this.swapUses += 2; // 获得2次额外交换机会
+                    this.swapBonusGiven = true;
                     this.updateSwapButton();
                     return;
                 }
@@ -676,13 +693,8 @@ class Game2048 {
         }
         
         // 检查是否获胜
-        for (let i = 0; i < 4; i++) {
-            for (let j = 0; j < 4; j++) {
-                if (this.board[i][j] === 2048) {
-                    this.gameStats.gamesWon++;
-                    break;
-                }
-            }
+        if (this.board.some(row => row.some(v => v >= 2048))) {
+            this.gameStats.gamesWon++;
         }
         
         // 找到最高方块
@@ -870,6 +882,7 @@ class Game2048 {
         this.history = [];
         this.historyIndex = -1;
         this.swapUses = 1;
+        this.swapBonusGiven = false;
         this.swapMode = false;
         this.selectedTile = null;
         
@@ -902,7 +915,8 @@ class Game2048 {
     bindEvents() {
         // 键盘事件
         document.addEventListener('keydown', (e) => {
-            if (this.gameOver) return;
+            if (this.gameOver || e.ctrlKey || e.metaKey || e.altKey) return;
+            if (document.querySelector('.confirmation-overlay')) return;
             
             switch (e.key) {
                 case 'ArrowLeft':
@@ -937,7 +951,7 @@ class Game2048 {
                 case 'n':
                 case 'N':
                     e.preventDefault();
-                    this.newGame();
+                    this.confirmNewGame();
                     break;
             }
         });
@@ -947,13 +961,14 @@ class Game2048 {
         const gameBoard = document.getElementById('game-board');
         
         gameBoard.addEventListener('touchstart', (e) => {
+            if (this.swapMode) return; // 保留点击事件，让手机上也能选中方块
             startX = e.touches[0].clientX;
             startY = e.touches[0].clientY;
             e.preventDefault(); // 阻止默认行为，避免页面滚动
         }, { passive: false });
         
         gameBoard.addEventListener('touchend', (e) => {
-            if (this.gameOver) return;
+            if (this.gameOver || this.swapMode) return;
             
             e.preventDefault(); // 阻止默认行为
             

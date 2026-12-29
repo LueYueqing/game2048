@@ -36,7 +36,7 @@
         "description": "How to play 2048: rules, controls, and the first moves.",
         "url": "https://game2048.vip/learn/how-to-play-2048.html",
         "datePublished": "2025-10-03",
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-29",
         "author": {
             "@type": "Organization",
             "name": "Game2048.vip",
@@ -51,6 +51,7 @@
                 "url": "https://game2048.vip/logo.png"
             }
         },
+        "citation": ["https://github.com/gabrielecirulli/2048", "https://cupola.gettysburg.edu/csfac/26/"],
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://game2048.vip/learn/how-to-play-2048.html"
@@ -288,6 +289,21 @@
                 align-items: center;
             }
         }
+        .byline { margin-top: 12px; font-size: 0.9em !important; line-height: 1.5; }
+        .byline a { color: inherit; }
+        .board-seq { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin: 20px 0; }
+        .board-seq figure { margin: 0; text-align: center; }
+        .board-seq figcaption { line-height: 1.5; max-width: 280px; margin: 0 auto; }
+        .game-board-example { grid-template-rows: repeat(4, 1fr); width: 220px; height: 220px; box-sizing: border-box; }
+        .tile-example { font-size: 0.8em; }
+        .tile-example.empty { background: rgba(238, 228, 218, 0.35); }
+        .tile-example.fresh { box-shadow: inset 0 0 0 3px #8f7a66; }
+        .strategy-section p, .strategy-section li, .guide-section p, .guide-section li { line-height: 1.6; }
+        .strategy-section > p, .guide-section > p { margin-bottom: 12px; }
+        .strategy-section ul, .strategy-section ol, .guide-section ul, .guide-section ol { padding-left: 22px; }
+        #sources ul { margin-top: 10px; }
+        #sources li { margin-bottom: 8px; }
+        .math-grid { grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr)); }
     </style>
 </head>
 <body style="background: #faf8ef; color: #776e65; font-family: 'Arial', sans-serif; margin: 0; padding: 20px;">
@@ -304,6 +320,7 @@
         <div class="guide-header">
             <h1>How to Play 2048</h1>
             <p>Rules, controls, and the first moves on the 4×4 grid.</p>
+            <p class="byline">By <a href="https://game2048.vip/about/">Game2048.vip</a> · Published <time datetime="2025-10-03">October 3, 2025</time> · Updated <time datetime="2026-12-29">December 29, 2026</time><br>Rules checked against the <a href="#sources">original 2048 source code</a></p>
         </div>
         
         <div class="navigation-links">
@@ -314,7 +331,7 @@
         
         <!-- 快速开始 -->
         <div class="guide-section">
-            <h2>🚀 Quick Start Guide (30 Seconds)</h2>
+            <h2>🚀 Quick Start Guide</h2>
             
             <div class="success-box">
                 <h3>🏆 Goal of 2048 Game</h3>
@@ -334,18 +351,18 @@
         </div>
         
         <!-- 详细规则 -->
-        <div class="guide-section">
+        <div class="guide-section" id="rules">
             <h2>📋 Detailed Game Rules</h2>
             
             <div class="guide-grid">
                 <div class="guide-card">
                     <h4>🎯 Game Objective</h4>
-                    <p>The goal of 2048 is to slide numbered tiles on a grid to combine them and create a tile with the number 2048. But you can continue playing to reach even higher numbers like 4096, 8192, and beyond!</p>
+                    <p>The goal of 2048 is to slide numbered tiles on a grid to combine them and create a tile with the number 2048. You can continue playing to reach higher numbers like 4096 and 8192. The theoretical limit on a 4×4 board is 131,072.</p>
                 </div>
                 
                 <div class="guide-card">
                     <h4>🔢 Tile Values</h4>
-                    <p>All tiles start as either 2 or 4. When two tiles with the same number touch, they merge into one tile with double the value. For example: 2+2=4, 4+4=8, 8+8=16, and so on.</p>
+                    <p>Each new tile is a 2 (90% chance) or a 4 (10% chance). When two tiles with the same number touch, they merge into one tile with double the value. For example: 2+2=4, 4+4=8, 8+8=16, and so on. A tile can merge only once per move.</p>
                 </div>
                 
                 <div class="guide-card">
@@ -373,11 +390,11 @@
                 <div class="tile-example">16</div>
                 <div class="tile-example">32</div>
             </div>
-            <p style="text-align: center; color: #776e65;"><strong>Example:</strong> Move right and the two "2" tiles will merge into "4", and the two "4" tiles will merge into "8"</p>
+            <p style="text-align: center; color: #776e65;"><strong>Example:</strong> Move right and the two "2" tiles will merge into "4", the two "4" tiles will merge into "8", and the two "8" tiles will merge into "16"</p>
         </div>
         
         <!-- 操作指南 -->
-        <div class="guide-section">
+        <div class="guide-section" id="controls">
             <h2>🎮 Control Guide</h2>
             
             <div class="guide-grid">
@@ -386,7 +403,7 @@
                     <ul>
                         <li><strong>Arrow Keys:</strong> ↑ ↓ ← → for up, down, left, right</li>
                         <li><strong>WASD Keys:</strong> W=Up, A=Left, S=Down, D=Right</li>
-                        <li><strong>Undo:</strong> Press 'U' to undo your last move</li>
+                        <li><strong>Undo:</strong> Press 'U' to undo your last move (an extra on this site)</li>
                         <li><strong>New Game:</strong> Press 'N' for a new game</li>
                     </ul>
                 </div>
@@ -398,14 +415,14 @@
                         <li><strong>Swipe Down:</strong> Move all tiles down</li>
                         <li><strong>Swipe Left:</strong> Move all tiles left</li>
                         <li><strong>Swipe Right:</strong> Move all tiles right</li>
-                        <li><strong>Tap Buttons:</strong> Use on-screen buttons if available</li>
+                        <li><strong>Tap Buttons:</strong> Use the buttons around the board for New Game, Undo, and Swap</li>
                     </ul>
                 </div>
             </div>
             
             <div class="tip-box">
                 <h3>💡 Pro Tip for Beginners</h3>
-                <p>Start by focusing on one direction (preferably down or right). This helps you get familiar with how tiles move and merge before trying more complex strategies.</p>
+                <p>Pick the bottom-right corner and mostly move down and right. This is an easy way to get familiar with how tiles move and merge.</p>
             </div>
         </div>
         
@@ -426,7 +443,7 @@
                 
                 <div class="guide-card">
                     <h4>🔄 Consistent Direction</h4>
-                    <p>Choose one main direction (down or right) and stick to it for most of your moves. This helps maintain order and makes planning easier.</p>
+                    <p>Mostly use the two directions that point toward your corner, such as down and right for the bottom-right corner. Avoid the move that lifts tiles off your base edge.</p>
                 </div>
             </div>
         </div>
@@ -454,17 +471,17 @@
             <div class="guide-grid">
                 <div class="guide-card">
                     <h4>📊 Score Display</h4>
-                    <p>Your current score is shown at the top. You earn points each time tiles merge. The "Best" score shows your highest score ever achieved.</p>
+                    <p>Your current score is shown at the top. Each merge adds the value of the new tile, so 8+8=16 earns 16 points. "Best" shows the highest score saved in this browser. Scores do not sync across devices.</p>
                 </div>
                 
                 <div class="guide-card">
                     <h4>🎮 Control Buttons</h4>
-                    <p>New Game starts a fresh game. Undo lets you reverse your last move. Sound and theme buttons let you customize your experience.</p>
+                    <p>New Game starts a fresh game. Undo reverses your last move, and Swap exchanges two tiles. Undo and Swap are optional extras on this site that the original 2048 does not have. Sound and theme buttons let you customize your experience.</p>
                 </div>
                 
                 <div class="guide-card">
                     <h4>📱 Mobile Features</h4>
-                    <p>The game automatically adapts to your screen size. Touch controls are optimized for mobile devices, making it easy to play on phones and tablets.</p>
+                    <p>The game automatically adapts to your screen size. You can play with swipes on phones and tablets.</p>
                 </div>
             </div>
         </div>
@@ -475,7 +492,7 @@
             
             <div class="success-box">
                 <h3>🎯 What's Next?</h3>
-                <p>Now that you know how to play 2048, you're ready to learn advanced strategies to consistently reach 2048 and beyond!</p>
+                <p>Now that you know how to play 2048, you're ready to learn a strategy for reaching 2048.</p>
             </div>
             
             <div class="navigation-links">
@@ -503,8 +520,19 @@
             <p>A: Not at all! 2048 is easy to learn but challenging to master. The basic rules can be understood in minutes, but developing winning strategies takes practice.</p>
             
             <h3>Q: Can I play 2048 without downloading?</h3>
-            <p>A: Yes! Our 2048 game is completely free and can be played directly in your web browser on both computer and mobile devices.</p>
+            <p>A: Yes! Our 2048 game is completely free and can be played directly in your web browser on both computer and mobile devices, with no account.</p>
         </div>
+        
+        <div class="guide-section" id="sources">
+                <h2>Sources &amp; References</h2>
+                <p>The classic rules described here come from the original 2048 game that Gabriele Cirulli released in March 2014. On December 29, 2026 we compared this site’s game with that source code. Both use a 4×4 grid, two starting tiles, a 90% chance of a 2 and 10% of a 4, one merge per tile per move, and a score equal to the value of each merged tile. Undo and Swap are additions on this site.</p>
+                <ul>
+                    <li><a href="https://github.com/gabrielecirulli/2048" style="color: #8f7a66; font-weight: bold;">2048 by Gabriele Cirulli on GitHub</a>: the original open-source game (MIT license).</li>
+                    <li><a href="https://github.com/gabrielecirulli/2048/blob/master/js/game_manager.js" style="color: #8f7a66; font-weight: bold;">game_manager.js</a>: the original code for movement, merging, tile spawning, and scoring.</li>
+                    <li><a href="https://gabrielecirulli.github.io/2048/" style="color: #8f7a66; font-weight: bold;">Play the original 2048</a>: Cirulli’s version on GitHub Pages.</li>
+                    <li><a href="https://cupola.gettysburg.edu/csfac/26/" style="color: #8f7a66; font-weight: bold;">Pedagogical Possibilities for the 2048 Puzzle Game</a>: Todd W. Neller, Journal of Computing Sciences in Colleges, 2015, which discusses 131,072 as the largest possible tile.</li>
+                </ul>
+            </div>
     </div>
     
     <!-- Google tag (gtag.js) -->

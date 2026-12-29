@@ -30,7 +30,7 @@
         "description": "2048 history, from Gabriele Cirulli's 2014 release to the week it went viral.",
         "url": "https://game2048.vip/about/2048-history.html",
         "datePublished": "2025-10-03",
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-29",
         "author": {
             "@type": "Organization",
             "name": "Game2048.vip",
@@ -120,10 +120,10 @@
                         <div class="timeline-date">2014</div>
                         <div class="timeline-content">
                             <h3>The Original Inspiration</h3>
-                            <p>Gabriele was inspired by two existing games:</p>
+                            <p>Cirulli credited these games:</p>
                             <ul>
-                                <li><strong>Threes!</strong> - A beautifully designed commercial game that took a full year to develop</li>
-                                <li><strong>1024!</strong> - A simpler mobile version that was already gaining popularity</li>
+                                <li><strong>1024</strong> - A mobile game by Veewo Studio. Cirulli described 2048 as a clone of it, based on another 1024 clone by Saming.</li>
+                                <li><strong>Threes</strong> - The commercial game by Asher Vollmer that indirectly inspired 2048.</li>
                             </ul>
                         </div>
                     </div>
@@ -131,7 +131,7 @@
                         <div class="timeline-date">March 9, 2014</div>
                         <div class="timeline-content">
                             <h3>GitHub Release</h3>
-                            <p>Gabriele uploaded his creation to GitHub as an open-source project, never expecting what would happen next.</p>
+                            <p>Gabriele uploaded his creation to <a href="https://github.com/gabrielecirulli/2048" style="color: #8f7a66; font-weight: bold;">GitHub</a> as an open-source project, never expecting what would happen next.</p>
                         </div>
                     </div>
                 </div>
@@ -146,8 +146,8 @@
                         <div class="stat-label">Visitors in First Week</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-number">24hrs</div>
-                        <div class="stat-label">Time to Go Viral</div>
+                        <div class="stat-number">1</div>
+                        <div class="stat-label">Weekend to Build</div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-number">$0</div>
@@ -169,15 +169,15 @@
             
             <!-- 技术挑战 -->
             <section class="history-section">
-                <h2>⚡ Technical Challenges & Solutions</h2>
+                <h2>⚡ Hosting &amp; Monetization</h2>
                 <div class="challenge-story">
                     <div class="challenge-item">
-                        <h3>💸 Unexpected Server Costs</h3>
-                        <p>When the game went viral, Gabriele received massive cloud hosting bills he couldn't afford. The community quickly came to his rescue through donations, showing the power of open-source support.</p>
+                        <h3>💸 No Hosting Costs</h3>
+                        <p>The game was hosted on GitHub Pages. In the project README, Cirulli wrote that he had no hosting costs and accepted optional donations.</p>
                     </div>
                     <div class="challenge-item">
-                        <h3>🚫 Rejecting Commercialization</h3>
-                        <p>Despite numerous offers for acquisition and advertising partnerships, Gabriele remained committed to keeping the game free, believing it was inspired by others' work and shouldn't be monetized.</p>
+                        <h3>🚫 Keeping It Free</h3>
+                        <p>At first Cirulli said he was unwilling to make money from a concept he had not invented. In May 2014 he released official iOS and Android versions.</p>
                     </div>
                 </div>
             </section>
@@ -194,7 +194,7 @@
                     <div class="math-card">
                         <h3>📐 Theoretical Limits</h3>
                         <p>On a 4x4 grid, the theoretical maximum number is <strong>2¹⁷ = 131,072</strong>.</p>
-                        <p>However, reaching this in practice requires perfect play and extraordinary luck.</p>
+                        <p>The code sets no cap. The limit comes from the 16 cells: one tile each from 65,536 down to 4, plus a spawned 4, add up to 131,072. <a href="https://game2048.vip/learn/2048-strategy-guide.html#max-tile" style="color: #8f7a66; font-weight: bold;">See the derivation</a>.</p>
                     </div>
                     <div class="math-card">
                         <h3>🎯 Probability & Strategy</h3>
@@ -253,6 +253,17 @@
                         </ul>
                     </div>
                 </div>
+            </section>
+            <section class="history-section" id="sources">
+                <h2>Sources &amp; References</h2>
+                <p>The classic rules described here come from the original 2048 game that Gabriele Cirulli released in March 2014. On December 29, 2026 we compared this site’s game with that source code. Both use a 4×4 grid, two starting tiles, a 90% chance of a 2 and 10% of a 4, one merge per tile per move, and a score equal to the value of each merged tile. Undo and Swap are additions on this site.</p>
+                <ul>
+                    <li><a href="https://github.com/gabrielecirulli/2048" style="color: #8f7a66; font-weight: bold;">2048 by Gabriele Cirulli on GitHub</a>: the original open-source game (MIT license).</li>
+                    <li><a href="https://github.com/gabrielecirulli/2048/blob/master/js/game_manager.js" style="color: #8f7a66; font-weight: bold;">game_manager.js</a>: the original code for movement, merging, tile spawning, and scoring.</li>
+                    <li><a href="https://gabrielecirulli.github.io/2048/" style="color: #8f7a66; font-weight: bold;">Play the original 2048</a>: Cirulli’s version on GitHub Pages.</li>
+                    <li><a href="https://cupola.gettysburg.edu/csfac/26/" style="color: #8f7a66; font-weight: bold;">Pedagogical Possibilities for the 2048 Puzzle Game</a>: Todd W. Neller, Journal of Computing Sciences in Colleges, 2015, which discusses 131,072 as the largest possible tile.</li>
+                    <li><a href="https://en.wikipedia.org/wiki/2048_(video_game)" style="color: #8f7a66; font-weight: bold;">2048 (video game) on Wikipedia</a>: release history, reception, and press coverage.</li>
+                </ul>
             </section>
         </div>
         
@@ -342,6 +353,10 @@
             padding: 0 1rem;
         }
         
+        #sources { text-align: left; line-height: 1.6; }
+        #sources ul { padding-left: 22px; margin-top: 12px; }
+        #sources li { margin-bottom: 8px; }
+
         .history-section {
             margin-bottom: 3rem;
             padding: 2rem;

@@ -90,10 +90,18 @@
         },
         {
           "@type": "Question",
+          "name": "What is the highest possible tile in 2048?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under the classic rules on a 4×4 board, the highest possible tile is 131,072 (2¹⁷). The code has no built-in cap, but the 16 cells impose one: the most value the board can hold in a mergeable chain is one tile each from 65,536 down to 4, plus a newly spawned 4 in the last cell. Those 16 tiles add up to exactly 131,072."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "How to get 4096 in 2048 consistently?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Reaching 4096 consistently requires mastering the basic corner strategy and extending it. You'll need to manage two high-value tiles (e.g., 1024 and 2048) and plan their merges carefully. This often involves creating a secondary \"snake\" pattern or temporarily breaking your main chain to set up a crucial merge."
+            "text": "Keep your 2048 tile in one corner and build a second 2048 next to it. Extend the descending chain into a second row, keep the base row full, and avoid moves that pull the largest tile away from its edge."
           }
         },
         {
@@ -101,7 +109,15 @@
           "name": "How to get 8192 in 2048 game?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Achieving 8192 is a significant challenge and requires near-perfect execution of advanced strategies, including multi-corner management and deep foresight. It's a test of extreme patience and discipline, often requiring you to play for extended periods without making a single mistake."
+            "text": "Use the same corner and snake plan to build two 4096 tiles side by side. The longer chain leaves less free space, and the game lasts about four times as long as a game to 2048, so careful moves and patience matter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this the original 2048?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Game2048.vip (2048 VIP) is an independent version of the game Gabriele Cirulli released in 2014. 2048 VIP follows the classic 4×4 tile-merging rules, with additional Undo and Swap features that are not part of the original 2048 game. There is no separate classic mode, but both features are optional, so you can play by the classic rules by leaving them unused."
           }
         },
         {
@@ -109,7 +125,7 @@
           "name": "Does the game save my progress?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, your game progress and best score are automatically saved in your browser's local storage. You can close the tab or browser and resume your game exactly where you left off."
+            "text": "Your best score and game statistics are saved locally in your current browser. They do not sync across devices or browsers, because there are no accounts. Clearing site data removes them. An unfinished board is not saved, so reloading the page starts a new game."
           }
         },
         {
@@ -117,7 +133,7 @@
           "name": "Can I play 2048 offline?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Absolutely! Once the game page has loaded in your browser, you can disconnect from the internet and continue playing 2048 without any issues. Your progress will still be saved locally."
+            "text": "Absolutely! Once the game page has loaded in your browser, you can disconnect from the internet and continue playing 2048 without any issues. Your best score will still be saved locally, but you need a connection to load the page again."
           }
         },
         {
@@ -430,7 +446,7 @@
                 </ul>
             </div>
             
-            <div class="faq-item">
+            <div class="faq-item" id="mobile">
                 <h3>Q: How do you play 2048 on mobile?</h3>
                 <p>A: On mobile devices, simply swipe your finger in the direction you want to move the tiles (up, down, left, or right). The game mechanics are identical to the desktop version.</p>
             </div>
@@ -462,28 +478,38 @@
             </div>
             
             <div class="faq-item">
+                <h3>Q: What is the highest possible tile in 2048?</h3>
+                <p>A: Under the classic rules on a 4×4 board, the highest possible tile is 131,072 (2¹⁷). The code has no built-in cap, but the 16 cells impose one: the most value the board can hold in a mergeable chain is one tile each from 65,536 down to 4, plus a newly spawned 4 in the last cell. Those 16 tiles add up to exactly 131,072.</p>
+            </div>
+            
+            <div class="faq-item">
                 <h3>Q: How to get 4096 in 2048 consistently?</h3>
-                <p>A: Reaching 4096 consistently requires mastering the basic corner strategy and extending it. You'll need to manage two high-value tiles (e.g., 1024 and 2048) and plan their merges carefully. This often involves creating a secondary "snake" pattern or temporarily breaking your main chain to set up a crucial merge.</p>
+                <p>A: Keep your 2048 tile in one corner and build a second 2048 next to it. Extend the descending chain into a second row, keep the base row full, and avoid moves that pull the largest tile away from its edge.</p>
                 <p>Learn advanced techniques in our <a href="https://game2048.vip/learn/2048-strategy-guide.html">strategy guide</a>.</p>
             </div>
             
             <div class="faq-item">
                 <h3>Q: How to get 8192 in 2048 game?</h3>
-                <p>A: Achieving 8192 is a significant challenge and requires near-perfect execution of advanced strategies, including multi-corner management and deep foresight. It's a test of extreme patience and discipline, often requiring you to play for extended periods without making a single mistake.</p>
+                <p>A: Use the same corner and snake plan to build two 4096 tiles side by side. The longer chain leaves less free space, and the game lasts about four times as long as a game to 2048, so careful moves and patience matter.</p>
             </div>
         </div>
         
-        <div class="faq-section">
+        <div class="faq-section" id="technical">
             <h2>🔧 Technical & General Questions</h2>
             
             <div class="faq-item">
+                <h3>Q: Is this the original 2048?</h3>
+                <p>A: No. Game2048.vip (2048 VIP) is an independent version of the game Gabriele Cirulli released in 2014. 2048 VIP follows the classic 4×4 tile-merging rules, with additional Undo and Swap features that are not part of the original 2048 game. There is no separate classic mode, but both features are optional, so you can play by the classic rules by leaving them unused.</p>
+            </div>
+            
+            <div class="faq-item" id="statistics">
                 <h3>Q: Does the game save my progress?</h3>
-                <p>A: Yes, your game progress and best score are automatically saved in your browser's local storage. You can close the tab or browser and resume your game exactly where you left off.</p>
+                <p>A: Your best score and game statistics are saved locally in your current browser. They do not sync across devices or browsers, because there are no accounts. Clearing site data removes them. An unfinished board is not saved, so reloading the page starts a new game.</p>
             </div>
             
             <div class="faq-item">
                 <h3>Q: Can I play 2048 offline?</h3>
-                <p>A: Absolutely! Once the game page has loaded in your browser, you can disconnect from the internet and continue playing 2048 without any issues. Your progress will still be saved locally.</p>
+                <p>A: Absolutely! Once the game page has loaded in your browser, you can disconnect from the internet and continue playing 2048 without any issues. Your best score will still be saved locally, but you need a connection to load the page again.</p>
             </div>
             
             <div class="faq-item">
@@ -520,7 +546,7 @@
                 
                 <div class="faq-card">
                     <h4>🏆 How to Win 2048</h4>
-                    <p>Proven strategies and techniques to consistently reach 2048 tile.</p>
+                    <p>Practical strategies for reaching the 2048 tile.</p>
                     <a href="https://game2048.vip/learn/how-to-win-2048.html" style="color: #8f7a66; text-decoration: none; font-weight: bold;">⚡ Winning Strategies →</a>
                 </div>
                 
@@ -545,7 +571,7 @@
                 <li>Always keep your highest tile in a corner.</li>
                 <li>Build a "snake" of tiles in descending order along one edge.</li>
                 <li>Avoid random moves; plan several steps ahead.</li>
-                <li>Use the undo feature to learn from mistakes (if available).</li>
+                <li>Use the Undo button on this site to learn from mistakes.</li>
                 <li>Patience is key – don't rush your moves.</li>
             </ul>
         </div>

@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2048 Game - Play 2048 Free Online | 2048 VIP (2048vip)</title>
-    <meta name="description" content="Play 2048 game free online. Merge number tiles to reach 2048—no download, works on phone and desktop, with guides to help you win.">
+    <title>Play 2048 Online – Free Game, No Download | 2048 VIP (2048vip)</title>
+    <meta name="description" content="Play 2048 for free in your browser. No download or sign-up required. Merge tiles on mobile or desktop, and learn how to win with step-by-step guides.">
     <meta name="author" content="game2048.vip">
     <meta name="robots" content="index, follow">
     <meta name="googlebot" content="index, follow">
@@ -13,15 +13,15 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://game2048.vip/">
-    <meta property="og:title" content="2048 Game - Play 2048 Free Online">
-    <meta property="og:description" content="Play 2048 game free online. Merge tiles to reach 2048—no download, on phone and desktop.">
+    <meta property="og:title" content="Play 2048 Online – Free Game, No Download | 2048 VIP (2048vip)">
+    <meta property="og:description" content="Play 2048 for free in your browser. No download or sign-up required. Merge tiles on mobile or desktop, and learn how to win with step-by-step guides.">
     <meta property="og:image" content="https://game2048.vip/og-image.jpg">
     
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://game2048.vip/">
-    <meta property="twitter:title" content="2048 Game - Play 2048 Free Online">
-    <meta property="twitter:description" content="Play 2048 game free online. Merge tiles to reach 2048—no download, on phone and desktop.">
+    <meta property="twitter:title" content="Play 2048 Online – Free Game, No Download | 2048 VIP (2048vip)">
+    <meta property="twitter:description" content="Play 2048 for free in your browser. No download or sign-up required. Merge tiles on mobile or desktop, and learn how to win with step-by-step guides.">
     <meta property="twitter:image" content="https://game2048.vip/og-image.jpg">
     <link rel="canonical" href="https://game2048.vip/">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="https://game2048.vip/sitemap.xml">
@@ -79,7 +79,7 @@
         "@type": "Organization",
         "@id": "https://game2048.vip/#organization",
         "name": "Game2048.vip",
-        "alternateName": "2048 VIP",
+        "alternateName": ["2048 VIP", "2048vip"],
         "url": "https://game2048.vip/",
         "description": "Free online 2048 puzzle. Merge tiles to reach 2048 on phone or desktop, with guides for how to play and win.",
         "logo": {
@@ -105,9 +105,10 @@
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "2048 Game",
-        "alternateName": "2048 VIP",
-        "description": "Play 2048 game free online — merge tiles to reach 2048. 2048 VIP.",
-        "url": "https://game2048.vip",
+        "alternateName": ["2048 VIP", "2048vip"],
+        "description": "Play 2048 for free in your browser. No download or sign-up required. Merge tiles on mobile or desktop, and learn how to win with step-by-step guides.",
+        "url": "https://game2048.vip/",
+        "isBasedOn": "https://github.com/gabrielecirulli/2048",
         "image": "https://game2048.vip/og-image.jpg",
         "screenshot": "https://game2048.vip/og-image.jpg",
         "applicationCategory": "GameApplication",
@@ -130,10 +131,18 @@
         "mainEntity": [
             {
                 "@type": "Question",
+                "name": "Where can I play 2048 online for free?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "You can play 2048 free online at game2048.vip. The game opens directly in your browser on a desktop, phone, or tablet, and a beginner’s guide is linked below the board."
+                }
+            },
+            {
+                "@type": "Question",
                 "name": "How do you play 2048?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Slide every tile on the 4x4 grid in one direction. When two tiles with the same number meet, they merge into one tile with double the value. A new 2 or 4 appears after each successful move. The usual goal is to create a 2048 tile."
+                    "text": "Slide every tile on the 4×4 grid in one direction. When two tiles with the same number meet, they merge into one tile with double the value. A new 2 or 4 appears after each successful move. The usual goal is to create a 2048 tile."
                 }
             },
             {
@@ -157,7 +166,7 @@
                 "name": "Is 2048 free to play on this site?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. You can play in the browser with no download, account, or in-app purchase."
+                    "text": "Yes. 2048 is free to play here. There are no in-app purchases, and you do not need to download an app or sign up for an account."
                 }
             },
             {
@@ -165,15 +174,23 @@
                 "name": "Can I play 2048 on a phone or a computer?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. The same board works with a keyboard on desktop and with swipes on mobile."
+                    "text": "Yes. The same game runs in the browser on both. Use the keyboard on a desktop or laptop, and swipe on a phone or tablet."
                 }
             },
             {
                 "@type": "Question",
-                "name": "How is progress saved?",
+                "name": "Is this the original 2048, and does it follow the classic rules?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Best score, theme, sound, and game statistics stay in this browser's local storage. Clearing site data or switching browsers starts those records over."
+                    "text": "No. Game2048.vip (2048 VIP) is an independent version of the game Gabriele Cirulli released in 2014. 2048 VIP follows the classic 4×4 tile-merging rules, with additional Undo and Swap features that are not part of the original 2048 game. There is no separate classic mode, but both features are optional, so you can play by the classic rules by leaving them unused."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Are my high scores saved, and do they sync across devices?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Your best score and game statistics are saved locally in your current browser. They do not sync across devices or browsers, because there are no accounts. Clearing site data removes them. An unfinished board is not saved, so reloading the page starts a new game."
                 }
             },
             {
@@ -181,7 +198,7 @@
                 "name": "What do Undo and Swap do?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Undo reverses the last move. Swap lets you exchange two tiles. You start with one swap, and creating a 256 tile grants two more."
+                    "text": "Undo reverses the last move. Swap lets you exchange two tiles. You start with one swap, and the first 256 tile you create in a game grants two more. Both are optional extras on this site."
                 }
             },
             {
@@ -194,10 +211,18 @@
             },
             {
                 "@type": "Question",
-                "name": "What is a simple way to last longer?",
+                "name": "What is the highest possible tile in 2048?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Keep the highest tile in one corner, build a descending line along the edge into that corner, and think a move or two ahead before you swipe."
+                    "text": "Under the classic rules on a 4×4 board, the highest possible tile is 131,072 (2¹⁷). The code has no built-in cap, but the 16 cells impose one: the most value the board can hold in a mergeable chain is one tile each from 65,536 down to 4, plus a newly spawned 4 in the last cell. Those 16 tiles add up to exactly 131,072."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is a good strategy to win 2048?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A widely used approach is to keep the highest tile in one corner, build a descending line along the edge into that corner, and think a move or two ahead before you swipe. It improves your chances but cannot guarantee a win, because new tiles appear at random."
                 }
             },
             {
@@ -214,7 +239,7 @@
     
     <!-- CSS和JS引用 -->
     <link rel="stylesheet" href="https://game2048.vip/style.css?v=20261214">
-    <script src="https://game2048.vip/script.js?v=20261215" defer></script>
+    <script src="https://game2048.vip/script.js?v=20261229" defer></script>
 </head>
 <body>
     <div class="container">
@@ -242,7 +267,7 @@
         </div>
         
         <div class="above-game">
-            <p class="game-intro">Merge tiles to reach <strong>2048</strong> on phone or desktop. <strong>2048 VIP</strong>.</p>
+            <p class="game-intro">Merge tiles to reach <strong>2048</strong> on <strong>2048 VIP</strong>.</p>
             <!-- 主要操作按钮 - 顶部显眼位置 -->
             <div class="primary-controls">
                 <button id="new-game-btn" class="new-game-btn primary-btn">New Game</button>
@@ -280,6 +305,7 @@
     <!-- 游戏说明和SEO内容 -->
     <div class="game-content">
         <div class="game-explanation">
+            <p style="margin-bottom: 10px;">Play 2048 for free on desktop, mobile, or tablet without downloading an app or creating an account; high scores and game statistics are stored locally in your current browser.</p>
             <p><strong>How to play:</strong> Slide the whole board in one direction. Matching numbers merge, a new tile appears, and you keep going until you make 2048 — or until the grid locks.</p>
             <div style="margin-top: 15px;">
                 <a href="https://game2048.vip/learn/how-to-play-2048.html" style="color: #8f7a66; text-decoration: none; font-weight: bold; margin-right: 20px;">Beginner's guide</a>
@@ -293,15 +319,16 @@
             <div class="content-section">
                 <h2>What is 2048?</h2>
                 <p>2048 is a sliding number puzzle. The board is a 4×4 grid. Each turn you move every tile up, down, left, or right. When two tiles with the same value collide, they combine into one tile worth the sum of both. Two 2s become 4, two 4s become 8, and the chain continues: 16, 32, 64, 128, 256, 512, 1024, then 2048.</p>
-                <p>The puzzle was released by Gabriele Cirulli in March 2014 as a weekend project. It spread quickly because the rules fit on a few lines, while the later board still rewards planning. This page is the free browser version: no install, no account, and the same rules on a phone or a computer.</p>
-                <p>Your score rises by the value of each newly merged tile. Making a 16 adds 16 points. The Score box tracks the current run. Best keeps the highest score saved in this browser.</p>
+                <p>The puzzle was released by Gabriele Cirulli in March 2014 as a weekend project. It spread quickly because the rules fit on a few lines, while the later board still rewards planning. This page is an independent free browser version: no install, no account, and the same rules on a phone or a computer.</p>
+                <p><strong>Classic rules and extras:</strong> 2048 VIP follows the classic 4×4 tile-merging rules, with additional Undo and Swap features that are not part of the original 2048 game. Both are optional. Leave them unused if you want to play by the classic rules alone.</p>
+                <p>Your score rises by the value of each newly merged tile. Making a 16 adds 16 points, and merging two 512s into 1024 adds 1024 points. The Score box tracks the current run. Best keeps the highest score saved in this browser.</p>
             </div>
 
             <div class="content-section">
                 <h2>Rules of the board</h2>
-                <p>A new game starts with two tiles, each a 2 or a 4. After every move that actually changes the board, one more tile appears in an empty cell. Most new tiles are 2s; a 4 shows up less often.</p>
-                <p>All tiles slide as far as they can in the chosen direction. A tile stops at the wall or against another tile. Equal neighbors merge once during that swipe. A tile that just merged cannot merge again in the same move, so a row of 2, 2, 2, 2 becomes 4, 4 rather than a single 8.</p>
-                <p>You can keep playing after 2048 if empty cells remain. Many players treat 4096 or 8192 as the next target. The run ends only when every cell is filled and no two neighbors share a value, so no legal slide exists. When that happens, the board shows Game Over and the final score. Try Again starts a new grid; your Best score stays if this run beat it.</p>
+                <p>A new game starts with two tiles, each a 2 or a 4. After every move that actually changes the board, one more tile appears in an empty cell. A new tile is a 2 with 90% probability and a 4 with 10% probability.</p>
+                <p>All tiles slide as far as they can in the chosen direction. A tile stops at the wall or against another tile. Equal neighbors merge once during that swipe. A tile that just merged cannot merge again in the same move, so a row of 2, 2, 2, 2 becomes 4, 4 rather than a single 8. When three equal tiles line up, the pair closest to the edge you are moving toward merges first.</p>
+                <p>You can keep playing after 2048. Many players treat 4096 or 8192 as the next target. On the 4×4 board the theoretical limit is 131,072. The run ends only when every cell is filled and no two neighbors share a value, so no legal slide exists. When that happens, the board shows Game Over and the final score. Try Again starts a new grid; your Best score stays if this run beat it.</p>
                 <p>Empty space is the real resource. A tidy corner with two or three open cells is safer than a high score that has already filled every row. If a swipe would not move or merge anything, the board ignores it and does not spawn a new tile, so you cannot stall forever by tapping a blocked direction.</p>
                 <ul>
                     <li>One swipe moves the entire grid, not a single tile.</li>
@@ -315,14 +342,14 @@
                 <h2>Controls</h2>
                 <p>On a keyboard, press the arrow keys or W, A, S, D. Up and W slide tiles toward the top. Left and A slide them toward the left edge. The same mapping applies to down/S and right/D. Press U to undo the previous move. Press N to start a fresh board.</p>
                 <p>On a phone or tablet, swipe on the board itself. A short swipe up, down, left, or right is enough. The page is built so the grid can sit in the first screen on a narrow phone; rules and answers stay below the board so play is not pushed off-screen.</p>
-                <p>Undo is for a mis-swipe, not for replaying every turn. Swap lets you exchange two tiles when a merge path is blocked. You begin with one swap. Creating a 256 tile adds two more. Sound and theme buttons sit near the score boxes if you want a quieter or darker board.</p>
+                <p>Undo is for a mis-swipe, not for replaying every turn. Swap lets you exchange two tiles when a merge path is blocked: press Swap Tiles, then tap two tiles. You begin with one swap. The first time you create a 256 tile in a game, you get two more. Sound and theme buttons sit near the score boxes if you want a quieter or darker board.</p>
             </div>
 
             <div class="content-section">
                 <h2>A first plan that works</h2>
-                <p>Pick one corner and try to keep your largest tile there for the whole run. Bottom-right or bottom-left are the usual choices. Once that tile leaves the corner, empty cells and small numbers tend to scatter, and the board fills faster.</p>
+                <p>This is a practical rule of thumb that many players use. Pick one corner and try to keep your largest tile there for the whole run. Bottom-right or bottom-left are the usual choices. Once that tile leaves the corner, empty cells and small numbers tend to scatter, and the board fills faster.</p>
                 <p>Next, keep a descending line along the edge that leads into the corner. If the anchor is bottom-right, a useful order along the bottom row might read 2, 4, 8, 16 toward the high tile, or the reverse snake along two rows. The exact numbers change; the idea is that merges feed the corner instead of trapping large tiles in the middle.</p>
-                <p>Prefer one primary direction, often down or right, so the high tile stays parked. Use the opposite direction only to set up a merge, then return. Think one or two swipes ahead: will this move open a hole next to the large tile, or will it pull that tile off the wall?</p>
+                <p>With the anchor in the bottom-right corner, mostly move down and right. Move left only while the bottom row is full, and avoid moving up unless no other move is left. Think one or two swipes ahead: will this move open a hole next to the large tile, or will it pull that tile off the wall?</p>
                 <p>For a longer walkthrough of the same habit, read <a href="https://game2048.vip/learn/how-to-win-2048.html" style="color: #8f7a66;">how to win 2048</a>. For 4096 and later boards, use the <a href="https://game2048.vip/learn/2048-strategy-guide.html" style="color: #8f7a66;">2048 game strategy</a> notes. If you are still learning the swipe itself, start with <a href="https://game2048.vip/learn/how-to-play-2048.html" style="color: #8f7a66;">how to play 2048</a>.</p>
             </div>
 
@@ -355,6 +382,9 @@
 
             <div class="content-section">
                 <h2>Frequently asked questions</h2>
+                <h3>Where can I play 2048 online for free?</h3>
+                <p>You can play 2048 free online at game2048.vip. The game opens directly in your browser on a desktop, phone, or tablet, and a beginner’s guide is linked below the board.</p>
+
                 <h3>How do you play 2048?</h3>
                 <p>Slide every tile on the 4×4 grid in one direction. When two tiles with the same number meet, they merge into one tile with double the value. A new 2 or 4 appears after each successful move. The usual goal is to create a 2048 tile.</p>
 
@@ -365,25 +395,42 @@
                 <p>On a computer, use the arrow keys or WASD. Press U to undo the last move and N to start a new game. On a phone or tablet, swipe up, down, left, or right on the board.</p>
 
                 <h3>Is 2048 free to play on this site?</h3>
-                <p>Yes. You can play in the browser with no download, account, or in-app purchase.</p>
+                <p>Yes. 2048 is free to play here. There are no in-app purchases, and you do not need to download an app or sign up for an account.</p>
 
                 <h3>Can I play 2048 on a phone or a computer?</h3>
-                <p>Yes. The same board works with a keyboard on desktop and with swipes on mobile.</p>
+                <p>Yes. The same game runs in the browser on both. Use the keyboard on a desktop or laptop, and swipe on a phone or tablet.</p>
 
-                <h3>How is progress saved?</h3>
-                <p>Best score, theme, sound, and game statistics stay in this browser’s local storage. Clearing site data or switching browsers starts those records over.</p>
+                <h3>Is this the original 2048, and does it follow the classic rules?</h3>
+                <p>No. Game2048.vip (2048 VIP) is an independent version of the game Gabriele Cirulli released in 2014. 2048 VIP follows the classic 4×4 tile-merging rules, with additional Undo and Swap features that are not part of the original 2048 game. There is no separate classic mode, but both features are optional, so you can play by the classic rules by leaving them unused.</p>
+
+                <h3>Are my high scores saved, and do they sync across devices?</h3>
+                <p>Your best score and game statistics are saved locally in your current browser. They do not sync across devices or browsers, because there are no accounts. Clearing site data removes them. An unfinished board is not saved, so reloading the page starts a new game.</p>
 
                 <h3>What do Undo and Swap do?</h3>
-                <p>Undo reverses the last move. Swap lets you exchange two tiles. You start with one swap, and creating a 256 tile grants two more.</p>
+                <p>Undo reverses the last move. Swap lets you exchange two tiles. You start with one swap, and the first 256 tile you create in a game grants two more. Both are optional extras on this site.</p>
 
                 <h3>Can I keep playing after I reach 2048?</h3>
                 <p>Yes. Making 2048 is the classic win, but you can continue toward 4096, 8192, and higher tiles until the board locks.</p>
 
-                <h3>What is a simple way to last longer?</h3>
-                <p>Keep the highest tile in one corner, build a descending line along the edge into that corner, and think a move or two ahead before you swipe.</p>
+                <h3>What is the highest possible tile in 2048?</h3>
+                <p>Under the classic rules on a 4×4 board, the highest possible tile is 131,072 (2¹⁷). The code has no built-in cap, but the 16 cells impose one: the most value the board can hold in a mergeable chain is one tile each from 65,536 down to 4, plus a newly spawned 4 in the last cell. Those 16 tiles add up to exactly 131,072.</p>
+
+                <h3>What is a good strategy to win 2048?</h3>
+                <p>A widely used approach is to keep the highest tile in one corner, build a descending line along the edge into that corner, and think a move or two ahead before you swipe. It improves your chances but cannot guarantee a win, because new tiles appear at random.</p>
 
                 <h3>Does the game work after the page has loaded?</h3>
                 <p>Once the page and script are loaded, the board can keep running without a new download. Scores still save locally in the same browser.</p>
+            </div>
+
+            <div class="content-section" id="sources">
+                <h2>Sources &amp; References</h2>
+                <p>The classic rules described here come from the original 2048 game that Gabriele Cirulli released in March 2014. On December 29, 2026 we compared this site’s game with that source code. Both use a 4×4 grid, two starting tiles, a 90% chance of a 2 and 10% of a 4, one merge per tile per move, and a score equal to the value of each merged tile. Undo and Swap are additions on this site.</p>
+                <ul>
+                    <li><a href="https://github.com/gabrielecirulli/2048" style="color: #8f7a66; font-weight: bold;">2048 by Gabriele Cirulli on GitHub</a>: the original open-source game (MIT license).</li>
+                    <li><a href="https://github.com/gabrielecirulli/2048/blob/master/js/game_manager.js" style="color: #8f7a66; font-weight: bold;">game_manager.js</a>: the original code for movement, merging, tile spawning, and scoring.</li>
+                    <li><a href="https://gabrielecirulli.github.io/2048/" style="color: #8f7a66; font-weight: bold;">Play the original 2048</a>: Cirulli’s version on GitHub Pages.</li>
+                    <li><a href="https://cupola.gettysburg.edu/csfac/26/" style="color: #8f7a66; font-weight: bold;">Pedagogical Possibilities for the 2048 Puzzle Game</a>: Todd W. Neller, Journal of Computing Sciences in Colleges, 2015, which discusses 131,072 as the largest possible tile.</li>
+                </ul>
             </div>
         </div>
     </div>

@@ -2,7 +2,9 @@
 
 > Free online 2048 number puzzle at https://game2048.vip — slide tiles on a 4x4 grid; matching numbers merge until you reach 2048.
 
-Play in the browser (keyboard arrows/WASD or swipe on mobile). Progress and best score save in local storage. Preferred host is the apex domain `https://game2048.vip` (not www).
+Play in the browser (keyboard arrows/WASD or swipe on mobile). No download or account is needed. Best score and statistics are saved in the current browser only and do not sync across devices.
+
+This is an independent version of Gabriele Cirulli's 2014 game (https://github.com/gabrielecirulli/2048). It follows the classic rules and adds optional Undo and Swap features. Each merge scores the value of the new tile. The theoretical maximum tile on a 4x4 board is 131,072. Preferred host is the apex domain `https://game2048.vip` (not www).
 
 ## More games
 
