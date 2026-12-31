@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat 2048 Game - Play Free Cat-Themed 2048 Online | Game2048.vip</title>
+    <meta name="description" content="Play Cat 2048 free online. The classic 4x4 tile-merging 2048 puzzle with cat tiles, keyboard and swipe controls, and no download or sign-up.">
+    <meta name="author" content="game2048.vip">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://game2048.vip/cat-2048.html">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://game2048.vip/sitemap.xml">
+    <link rel="icon" href="https://game2048.vip/favicon.ico" type="image/x-icon">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://game2048.vip/cat-2048.html">
+    <meta property="og:title" content="Cat 2048 Game - Play Free Online | Game2048.vip">
+    <meta property="og:description" content="The classic 4x4 2048 puzzle with cat tiles. Free in your browser, no download.">
+    <meta property="og:image" content="https://game2048.vip/og-image.jpg">
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://game2048.vip/cat-2048.html">
+    <meta property="twitter:title" content="Cat 2048 Game - Play Free Online | Game2048.vip">
+    <meta property="twitter:description" content="The classic 4x4 2048 puzzle with cat tiles. Free in your browser, no download.">
+    <meta property="twitter:image" content="https://game2048.vip/og-image.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cat 2048 Game",
+  "url": "https://game2048.vip/cat-2048.html",
+  "description": "Play Cat 2048 free online, the classic 4x4 tile-merging 2048 puzzle with cat tiles.",
+  "image": "https://game2048.vip/og-image.jpg",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Game2048.vip",
+    "url": "https://game2048.vip/"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Cat 2048?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cat 2048 is the classic 4x4 sliding number puzzle with a cat theme. Every tile shows a cat face and its number, and equal numbers merge into the next power of two toward 2048."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the rules the same as classic 2048?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Four tiles start on the board, each move slides every tile in one direction, equal tiles merge once per move, and a new 2 or 4 appears after a valid move. Keyboard arrows, WASD, and touch swipes all work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Cat 2048 free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It runs directly in your browser with no download, sign-up, or in-app purchases. Your Best score is saved locally in this browser."
+      }
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="style.css?v=20261214">
+    <link rel="stylesheet" href="variants.css?v=20261229">
+    <script src="cat-2048.js" defer></script>
+</head>
+<body class="variant-page">
+    <main>
+    <section class="variant-shell" id="play">
+        <h1>Cat 2048</h1>
+        <p class="variant-lead">Slide the cat tiles and merge matching numbers up to 2048.</p>
+        <div class="variant-bar">
+            <div class="variant-stat"><span>Score</span><strong id="score">0</strong></div>
+            <div class="variant-stat"><span>Best</span><strong id="best">0</strong></div>
+            <button class="variant-btn" id="new" type="button">New Game</button>
+        </div>
+        <div class="variant-stage cat-stage">
+            <div class="cat-board" id="cat-board" aria-label="Cat 2048 game board"></div>
+            <div class="variant-overlay" id="overlay" hidden>
+                <h2 id="overlay-title">You made 2048!</h2>
+                <p id="overlay-text"></p>
+                <div class="variant-actions">
+                    <button class="variant-btn" id="again" type="button">Play Again</button>
+                    <button class="variant-btn" id="keep" type="button" hidden>Keep Playing</button>
+                </div>
+            </div>
+        </div>
+        <p class="variant-hint">Swipe up, down, left, or right on the board, or use the arrow keys / WASD. Equal tiles merge once per move.</p>
+    </section>
+
+    <div class="game-content">
+        <div class="seo-content">
+            <div class="content-section">
+                <h2>What is Cat 2048?</h2>
+                <p>Cat 2048 is a cat-themed skin for the classic 2048 puzzle. The board is the same 4×4 grid, every tile carries a cat face and a power-of-two number, and the goal is to slide and merge your way to 2048. There is no separate cat mechanic: if you know how to play 2048, you already know how to play Cat 2048.</p>
+                <p>This is a free browser game from Game2048.vip. It needs no download, no account, and no sign-up.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>How to play Cat 2048</h2>
+                <ul>
+                    <li><strong>Slide the whole board.</strong> Swipe up, down, left, or right on a phone or tablet, or press the arrow keys or W, A, S, D on a computer.</li>
+                    <li><strong>Merge equal numbers.</strong> Two 2-cat tiles become a 4, two 4s become an 8, and so on up to 2048. A tile can merge only once per move.</li>
+                    <li><strong>Watch the new tile.</strong> After every move that changes the board, one new 2 or 4 appears. If the board fills with no neighboring matches, the round ends.</li>
+                    <li><strong>Keep your best tile in a corner.</strong> That is the core habit behind the <a href="https://game2048.vip/learn/how-to-win-2048.html">how to win 2048</a> guide.</li>
+                </ul>
+                <p>Your Best score is saved locally in this browser. For the plain original look, play the <a href="https://game2048.vip/">classic 2048 board</a>; for more scoring tips, see <a href="https://game2048.vip/learn/2048-high-score.html">high score 2048</a>. Other themed versions include <a href="https://game2048.vip/2048-blobs.html">2048 Blobs</a>, <a href="https://game2048.vip/cookie-2048.html">Cookie 2048</a>, and <a href="https://game2048.vip/2048-snake.html">2048 Snake</a>.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>Frequently asked questions</h2>
+                <h3>Is Cat 2048 the same as 2048?</h3>
+                <p>Yes, the rules are identical. Only the tile artwork changes to a cat theme.</p>
+                <h3>Can I play Cat 2048 on my phone?</h3>
+                <p>Yes. Swipe on the board to slide the tiles, and your Best score stays in that browser.</p>
+                <h3>Where can I learn the rules in detail?</h3>
+                <p>Start with <a href="https://game2048.vip/learn/how-to-play-2048.html">how to play 2048</a>, then read <a href="https://game2048.vip/learn/2048-strategy-guide.html">the strategy guide</a> for higher tiles.</p>
+            </div>
+        </div>
+    </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 game2048.vip - Free Online 2048 Game |
+        <a href="https://game2048.vip/">Play 2048</a> |
+        <a href="https://game2048.vip/learn/">Learning Center</a> |
+        <a href="https://game2048.vip/about/2048-history.html">2048 History</a> |
+        <a href="https://game2048.vip/help/faq.html">Help &amp; FAQ</a> |
+        <a href="https://game2048.vip/privacy/">Privacy</a> |
+        <a href="https://game2048.vip/terms/">Terms</a> |
+        <a href="https://game2048.vip/contact/">Contact</a></p>
+    </footer>
+</body>
+</html>

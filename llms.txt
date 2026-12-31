@@ -8,8 +8,10 @@ This is an independent version of Gabriele Cirulli's 2014 game (https://github.c
 
 ## More games
 
+- [2048 Snake](https://game2048.vip/2048-snake.html): Snake grid where numbered fruit doubles from 2 to 2048
 - [2048 Blobs](https://game2048.vip/2048-blobs.html): Drop-and-merge physics version with numbered blobs
 - [Cookie 2048](https://game2048.vip/cookie-2048.html): Classic 4x4 rules with cookie tiles
+- [Cat 2048](https://game2048.vip/cat-2048.html): Classic 4x4 rules with cat-themed tiles
 
 ## Learn
 
@@ -17,6 +19,7 @@ This is an independent version of Gabriele Cirulli's 2014 game (https://github.c
 - [How to Play 2048](https://game2048.vip/learn/how-to-play-2048.html): Rules, controls, and basics
 - [How to Win 2048](https://game2048.vip/learn/how-to-win-2048.html): Corner and snake strategies to beat 2048
 - [2048 Strategy Guide](https://game2048.vip/learn/2048-strategy-guide.html): Advanced techniques for 4096+
+- [High Score 2048](https://game2048.vip/learn/2048-high-score.html): How 2048 scoring works and how to beat your best score
 
 ## Help
 

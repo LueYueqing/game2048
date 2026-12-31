@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2048 Snake Game - Play Free Online | Game2048.vip</title>
+    <meta name="description" content="Play 2048 Snake free online. Guide the snake to collect numbered fruit that doubles from 2 to 2048, using arrow keys, WASD, or swipe controls. No download.">
+    <meta name="author" content="game2048.vip">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://game2048.vip/2048-snake.html">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://game2048.vip/sitemap.xml">
+    <link rel="icon" href="https://game2048.vip/favicon.ico" type="image/x-icon">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://game2048.vip/2048-snake.html">
+    <meta property="og:title" content="2048 Snake Game - Play Free Online | Game2048.vip">
+    <meta property="og:description" content="Play 2048 Snake free online. Collect numbered fruit that doubles from 2 to 2048 while growing your snake.">
+    <meta property="og:image" content="https://game2048.vip/og-image.jpg">
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://game2048.vip/2048-snake.html">
+    <meta property="twitter:title" content="2048 Snake Game - Play Free Online | Game2048.vip">
+    <meta property="twitter:description" content="Play 2048 Snake free online. Collect numbered fruit that doubles from 2 to 2048 while growing your snake.">
+    <meta property="twitter:image" content="https://game2048.vip/og-image.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2048 Snake Game",
+  "url": "https://game2048.vip/2048-snake.html",
+  "description": "Play 2048 Snake free online. Guide the snake to collect numbered fruit that doubles from 2 to 2048.",
+  "image": "https://game2048.vip/og-image.jpg",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Game2048.vip",
+    "url": "https://game2048.vip/"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is 2048 Snake?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2048 Snake is a browser twist on the classic snake game. Instead of plain food, the snake collects numbered fruit that doubles after each pickup: 2, 4, 8, 16, and so on up to 2048. Each fruit adds its value to your score and makes the snake longer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I control 2048 Snake?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the arrow keys or W, A, S, D on a keyboard, swipe on the board on a phone or tablet, or tap the on-screen direction buttons."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is 2048 Snake the same as classic 2048?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Classic 2048 slides every tile on a 4x4 grid at once so equal tiles merge. 2048 Snake uses continuous snake movement on a 15x15 grid, with numbered fruit that doubles each time you eat one. For the original grid puzzle, play the 2048 board on the homepage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is 2048 Snake free and is my best score saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, it is free with no download or account. Your best score is saved locally in this browser and does not sync across devices."
+      }
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="style.css?v=20261214">
+    <link rel="stylesheet" href="variants.css?v=20261229">
+    <script src="snake-2048.js" defer></script>
+</head>
+<body class="variant-page">
+    <main>
+    <section class="variant-shell" id="play">
+        <h1>2048 Snake Game</h1>
+        <p class="variant-lead">Collect numbered fruit that doubles from 2 to 2048 while your snake grows.</p>
+        <div class="variant-bar">
+            <div class="variant-stat"><span>Score</span><strong id="score">0</strong></div>
+            <div class="variant-stat"><span>Best</span><strong id="best">0</strong></div>
+            <div class="variant-stat"><span>Next fruit</span><strong id="next">2</strong></div>
+            <button class="variant-btn" id="start" type="button">Start Game</button>
+        </div>
+        <div class="variant-stage snake-stage">
+            <canvas id="snake-canvas" width="360" height="360" aria-label="2048 Snake game board"></canvas>
+            <div class="variant-overlay" id="overlay" hidden>
+                <h2 id="overlay-title">Ready to play?</h2>
+                <p id="overlay-text"></p>
+                <div class="variant-actions">
+                    <button class="variant-btn" id="again" type="button">Play Again</button>
+                    <button class="variant-btn" id="continue" type="button" hidden>Keep Playing</button>
+                </div>
+            </div>
+        </div>
+        <div class="snake-pad" aria-label="Direction controls">
+            <button type="button" data-dir="up" aria-label="Move up">↑</button>
+            <div class="snake-pad-row">
+                <button type="button" data-dir="left" aria-label="Move left">←</button>
+                <button type="button" data-dir="down" aria-label="Move down">↓</button>
+                <button type="button" data-dir="right" aria-label="Move right">→</button>
+            </div>
+        </div>
+        <p class="variant-hint">Arrow keys or WASD on desktop · swipe on the board or tap the arrows on mobile. Avoid the walls and your own tail.</p>
+    </section>
+
+    <div class="game-content">
+        <div class="seo-content">
+            <div class="content-section">
+                <h2>What is 2048 Snake?</h2>
+                <p>2048 Snake combines the doubling numbers of 2048 with the classic snake grid. A 15×15 board starts with a short snake and one numbered fruit. Every time you eat the fruit, its value is added to your score, the snake grows one cell longer, and the next fruit doubles: 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, and finally 2048. Collecting the 2048 fruit wins the round, and you can keep playing afterward for a higher score.</p>
+                <p>This is an independent browser game made for Game2048.vip. It is free, needs no download or account, and works on desktop, phone, and tablet.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>How to play 2048 Snake</h2>
+                <ol>
+                    <li><strong>Choose a direction.</strong> Use the arrow keys or W, A, S, D, swipe on the board, or tap the direction arrows below it. You cannot reverse straight into your own neck.</li>
+                    <li><strong>Eat the numbered fruit.</strong> The fruit value is added to your score, and the next fruit doubles.</li>
+                    <li><strong>Stay inside the lines.</strong> Hitting a wall or your own body ends the round, and the Play Again button starts a fresh board.</li>
+                    <li><strong>Aim for the 2048 fruit.</strong> Reaching 2048 completes the goal; continuing after that adds more 2048 fruit to push your best score higher.</li>
+                </ol>
+            </div>
+
+            <div class="content-section">
+                <h2>How is it different from classic 2048?</h2>
+                <p>Classic 2048 is a turn-based puzzle on a 4×4 grid: every swipe slides all tiles at once, and equal tiles merge once per move. 2048 Snake is a real-time arcade game on a 15×15 grid: you steer one growing snake, collect fruit, and plan a safe path around walls and your own tail. If you want the original tile-merging puzzle, <a href="https://game2048.vip/">play 2048 on the homepage</a>. For help with the classic board, read <a href="https://game2048.vip/learn/how-to-play-2048.html">how to play 2048</a> and <a href="https://game2048.vip/learn/how-to-win-2048.html">how to win 2048</a>.</p>
+                <p>Looking for another twist? Try <a href="https://game2048.vip/2048-blobs.html">2048 Blobs</a>, <a href="https://game2048.vip/cookie-2048.html">Cookie 2048</a>, or <a href="https://game2048.vip/cat-2048.html">Cat 2048</a>.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>Frequently asked questions</h2>
+                <h3>Is 2048 Snake free to play?</h3>
+                <p>Yes. It runs in your browser with no install, no sign-up, and no in-app purchases.</p>
+                <h3>Does the 2048 Snake score save?</h3>
+                <p>Your best score is stored locally in the browser you use. It does not sync across devices, and clearing site data removes it.</p>
+                <h3>Can I play 2048 Snake on a phone?</h3>
+                <p>Yes. Swipe on the board or tap the on-screen direction arrows to steer the snake.</p>
+            </div>
+        </div>
+    </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 game2048.vip - Free Online 2048 Game |
+        <a href="https://game2048.vip/">Play 2048</a> |
+        <a href="https://game2048.vip/learn/">Learning Center</a> |
+        <a href="https://game2048.vip/about/2048-history.html">2048 History</a> |
+        <a href="https://game2048.vip/help/faq.html">Help &amp; FAQ</a> |
+        <a href="https://game2048.vip/privacy/">Privacy</a> |
+        <a href="https://game2048.vip/terms/">Terms</a> |
+        <a href="https://game2048.vip/contact/">Contact</a></p>
+    </footer>
+</body>
+</html>
